@@ -63,7 +63,7 @@ var x=el("button","padding:6px 14px","بستن"),q=el("input","width:100%;box-si
 q.placeholder="شماره یا متن آلارم (آلارم‌های 1 تا 163)";box.append(x,q,list);
 function draw(){var v=q.value.trim().replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).toUpperCase();list.textContent="";
  A.forEach(function(a){if(v&&(/^\d+$/.test(v)?a[0].split(" ").indexOf(v)<0:(a[1]+a[2]+a[3]).toUpperCase().indexOf(v)<0))return;
-  var c=el("div","border:1px solid #37424e;border-radius:8px;padding:8px 10px;margin-bottom:8px");
+  var c=el("div","background:#2d3742;border-right:5px solid #ff6b6b;border-radius:14px;padding:10px 14px;margin-bottom:8px");
   c.append(el("div","direction:ltr;text-align:left;font-weight:700;color:#65c8e8",a[0].replace(/ /g,", ")+" - "+a[1]),el("div","","علت: "+a[2]),el("div","","رفع: "+a[3]));list.append(c)});
  if(!list.firstChild)list.textContent="پیدا نشد. به دفترچه، فصل 11 مراجعه کن."}
 q.oninput=draw;x.onclick=function(){box.style.display="none"};

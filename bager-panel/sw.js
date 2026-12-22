@@ -1,7 +1,7 @@
 /* Service worker: لازم برای نصب روی گوشی + کار کردن بدون اینترنت */
 const PREFIX = "hmi-bager-";   /* پیشوند مخصوص همین برنامه تا کش برنامه‌های دیگر پاک نشود */
-const CACHE = PREFIX + "v12";
-const SHELL = ["./", "index.html", "alarms.js", "layout.js", "pagehelp.js", "changeover.js", "manifest.json", "icon-192.png", "icon-512.png", "logo.png"];
+const CACHE = PREFIX + "v13";
+const SHELL = ["./", "index.html", "alarms.js", "layout.js", "menu.js", "pagehelp.js", "changeover.js", "manifest.json", "icon-192.png", "icon-512.png", "logo.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

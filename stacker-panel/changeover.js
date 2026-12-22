@@ -7,7 +7,8 @@ var close=el("button","بستن",bs),reset=el("button","پاک کردن تیک�
 box.append(close,reset,count,el("div","قبل از کار: دستورهای ایمنی فصل 2 را رعایت کن. مقدارها را از جدول سایز (فصل 12) بردار. فقط یک اپراتور کار کند.","color:#ffcf66"));
 var all=[];
 S.forEach(function(g){box.append(el("h3",g[0],"color:#65c8e8;margin:14px 0 4px"));g.slice(1).forEach(function(it){var t=it[0],pg=it[1];var l=el("label","","display:flex;gap:10px;padding:8px;border-bottom:1px solid #37424e"),c=el("input","","width:20px;height:20px;flex:none");c.type="checkbox";c.onchange=up;all.push(c);l.append(c,el("span",t));box.append(l);if(pg.length){var pb=el("button","عکس",bs+";margin:6px 0"),w=el("div","","display:none");pb.onclick=function(){if(!w.firstChild)pg.forEach(function(n){var im=el("img","","display:block;width:100%;max-width:662px;margin:6px auto;background:#fff");im.src=(window.IMG&&window.IMG[n])||"images/changeover/p"+n+".jpg";w.append(im)});w.style.display=w.style.display==="none"?"block":"none"};box.append(pb,w)}})});
-function up(){count.textContent="انجام‌شده: "+all.filter(function(c){return c.checked}).length+" از "+all.length}
+var bar=el("div","","height:10px;background:#37424e;border-radius:6px;overflow:hidden"),fill=el("div","","height:100%;width:0;background:#5fd08a;transition:width .3s");bar.append(fill);count.after(bar);
+function up(){fill.style.width=all.filter(function(c){return c.checked}).length/all.length*100+"%";count.textContent="انجام‌شده: "+all.filter(function(c){return c.checked}).length+" از "+all.length}
 up();close.onclick=function(){box.style.display="none"};reset.onclick=function(){all.forEach(function(c){c.checked=false});up()};
 var b=el("button","تعویض سایز",bs+";pointer-events:auto");b.onclick=function(){box.style.display="block"};
 document.body.append(box);(document.getElementById("topbar")||document.body).append(b);
