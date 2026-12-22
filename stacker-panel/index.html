@@ -876,7 +876,8 @@ function detectCrop() {   /* قاب سیاه و حاشیه عکس را پیدا 
 }
 function fitPanel() {
   const land = matchMedia("(orientation: landscape)").matches, sc = screen, sMax = Math.max(sc.width || 0, sc.height || 0), sMin = Math.min(sc.width || 0, sc.height || 0);
-  const vw = Math.min(innerWidth, (land ? sMax : sMin) || innerWidth), vh = innerHeight, ih = panelImage.offsetHeight || 625;
+  const R = window.barSpace ? barSpace() : { w: 0, h: 0 };
+  const vw = -R.w + Math.min(innerWidth, (land ? sMax : sMin) || innerWidth), vh = innerHeight - R.h, ih = panelImage.offsetHeight || 625;
   const cr = crop || { x: 0, y: 0, w: 1000, h: ih };
   const phone = land && matchMedia("(pointer: coarse)").matches;
   const s = phone ? Math.min(vw / cr.w, vh / cr.h) * PHONE_FIT : Math.min(vw / cr.w, vh / cr.h, MAX_SCALE);   /* به بالا سمت چپ می‌چسبد */
@@ -931,5 +932,9 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
 
 </script>
 <script>(function(){try{var sa=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone;var m=document.getElementById("menuBtn");if(sa&&m)m.style.display="inline-block";if(sa&&screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){})}catch(e){}})();</script>
+<script src="pagehelp.js"></script>
+<script src="changeover.js"></script>
+<script src="alarms.js"></script>
+<script src="layout.js"></script>
 </body>
 </html>
