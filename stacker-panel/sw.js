@@ -1,7 +1,7 @@
 /* Service worker: لازم برای نصب روی گوشی + کار کردن بدون اینترنت */
 const PREFIX = "hmi-stacker-";   /* پیشوند مخصوص همین برنامه تا کش برنامه‌های دیگر پاک نشود */
-const CACHE = PREFIX + "v12";
-const SHELL = ["./", "index.html", "layout.js", "menu.js", "quiz.js", "alarms.js", "pagehelp.js", "changeover.js", "manifest.json", "images/icon-192.png", "images/icon-512.png", "images/logo.png"];
+const CACHE = PREFIX + "v14";
+const SHELL = ["./", "index.html", "layout.js", "menu.js", "quiz.js", "sizes.js", "alarms.js", "pagehelp.js", "changeover.js", "manifest.json", "images/icon-192.png", "images/icon-512.png", "images/logo.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
